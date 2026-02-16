@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Réservation de salle</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            max_width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .flashes {
+            list-style: none;
+            padding: 0;
+        }
+
+        .flashes li {
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        form {
+            margin-bottom: 20px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input {
+            margin-bottom: 10px;
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            background: #f9f9f9;
+            border-bottom: 1px solid #eee;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Système de réservation de salle</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <ul class=flashes>
+        {% for category, message in messages %}
+        <li class="{{ category }}">{{ message }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+        <label>Nom de la salle :</label>
+        <input type="text" name="room_name" required placeholder="ex : Salle de conférence A">
+
+        <label>Heure de début :</label>
+        <input type="datetime-local" name="start_time" required>
+
+        <label>Heure de fin :</label>
+        <input type="datetime-local" name="end_time" required>
+
+        <button type="submit">Réserver</button>
+    </form>
+
+    <h2>Réservations actuelles</h2>
+    {% if reservations %}
+    <ul>
+        {% for res in reservations %}
+        <li>
+            <strong>{{ res.room_name }}</strong>:
+            {{ res.start_time.strftime('%Y-%m-%d %H:%M') }} - {{ res.end_time.strftime('%H:%M') }}
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>Aucune réservation pour le moment.</p>
+    {% endif %}
+</body>
+
+</html>
